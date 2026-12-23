@@ -36,17 +36,10 @@
     .b-approved { background: #14532d; color: #bbf7d0; }
     .b-rejected { background: #7f1d1d; color: #fecaca; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
-    .qr-preview-box {
-      background: #0f172a; border: 1px dashed #475569; border-radius: 8px;
-      padding: 10px; text-align: center; margin-bottom: 10px;
-    }
+    .qr-preview-box { background: #0f172a; border: 1px dashed #475569; border-radius: 8px; padding: 10px; text-align: center; margin-bottom: 10px; }
     .qr-preview-box img { max-width: 150px; max-height: 150px; border-radius: 6px; border: 1px solid #334155; }
     .qr-thumb { width: 42px; height: 42px; object-fit: cover; border-radius: 4px; border: 1px solid #475569; }
-    .toast {
-      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
-      background: #16a34a; color: #fff; padding: 10px 18px; border-radius: 8px;
-      font-size: 13px; font-weight: 700; z-index: 9999; box-shadow: 0 8px 24px rgba(0,0,0,0.4);
-    }
+    .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: #16a34a; color: #fff; padding: 10px 18px; border-radius: 8px; font-size: 13px; font-weight: 700; z-index: 9999; box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
     .toast.err { background: #dc2626; }
   </style>
 </head>
@@ -58,11 +51,11 @@
   <div id="admin-login" class="login-wrap">
     <div class="card login-card">
       <h2 style="margin-bottom:6px;"><i class="fa-solid fa-shield-halved"></i> Admin Login</h2>
-      <p style="font-size:12px;color:#94a3b8;margin-bottom:14px;">Login with your Firebase Admin Gmail & Password.</p>
+      <p style="font-size:12px;color:#94a3b8;margin-bottom:14px;">Restricted to authorized Admin Gmail only.</p>
       <form onsubmit="adminLogin(event)">
         <div class="form-group">
           <label>Admin Gmail</label>
-          <input type="email" id="a-email" placeholder="yourname@gmail.com" required />
+          <input type="email" id="a-email" placeholder="Jaatankit51690@gmail.com" required />
         </div>
         <div class="form-group">
           <label>Password</label>
@@ -112,50 +105,30 @@
         </div>
       </div>
 
-      <!-- QR & BANK METHODS (DIRECT PHOTO UPLOAD + EDIT + SAVE) -->
+      <!-- QR & BANK METHODS -->
       <div id="tab-qr" class="card hidden">
         <h3 id="qr-form-heading" style="margin-bottom:10px;">Add New QR Code / Bank Account</h3>
         <form onsubmit="saveQR(event)" style="margin-bottom:16px;">
           <input type="hidden" id="qr-edit-id" value="" />
           <div class="grid-2">
-            <div class="form-group">
-              <label>Display Name (e.g. BharatPe 1)</label>
-              <input type="text" id="qr-title" placeholder="BharatPe QR" required />
-            </div>
-            <div class="form-group">
-              <label>UPI ID / Bank Account</label>
-              <input type="text" id="qr-upi" placeholder="yourname@upi" required />
-            </div>
-            <div class="form-group">
-              <label>Minimum Amount (₹)</label>
-              <input type="number" id="qr-min" value="300" required />
-            </div>
-            <div class="form-group">
-              <label>Maximum Amount (₹)</label>
-              <input type="number" id="qr-max" value="100000" required />
-            </div>
+            <div class="form-group"><label>Display Name (e.g. BharatPe 1)</label><input type="text" id="qr-title" placeholder="BharatPe QR" required /></div>
+            <div class="form-group"><label>UPI ID / Bank Account</label><input type="text" id="qr-upi" placeholder="yourname@upi" required /></div>
+            <div class="form-group"><label>Minimum Amount (₹)</label><input type="number" id="qr-min" value="300" required /></div>
+            <div class="form-group"><label>Maximum Amount (₹)</label><input type="number" id="qr-max" value="100000" required /></div>
           </div>
-
           <div class="form-group">
             <label><i class="fa-solid fa-image"></i> Upload QR Code Photo (From Gallery / Device)</label>
             <input type="file" id="qr-file" accept="image/*" onchange="previewQRFile(this)" />
           </div>
-
           <div id="qr-preview-wrap" class="qr-preview-box hidden">
             <p style="font-size:11px;color:#94a3b8;margin-bottom:6px;">QR Preview (Ready to Save)</p>
             <img id="qr-preview-img" src="" alt="QR Preview" />
           </div>
-
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="submit" id="qr-save-btn" class="btn btn-green">
-              <i class="fa-solid fa-floppy-disk"></i> SAVE & PUBLISH QR
-            </button>
-            <button type="button" id="qr-cancel-btn" class="btn btn-red hidden" onclick="resetQRForm()">
-              <i class="fa-solid fa-xmark"></i> Cancel Edit
-            </button>
+            <button type="submit" id="qr-save-btn" class="btn btn-green"><i class="fa-solid fa-floppy-disk"></i> SAVE & PUBLISH QR</button>
+            <button type="button" id="qr-cancel-btn" class="btn btn-red hidden" onclick="resetQRForm()"><i class="fa-solid fa-xmark"></i> Cancel Edit</button>
           </div>
         </form>
-
         <h4 style="margin-bottom:8px;color:#cbd5e1;">Saved QR Codes & Payment Methods (Live on Website)</h4>
         <div class="table-wrap">
           <table>
@@ -170,18 +143,10 @@
         <h3 style="margin-bottom:10px;">Website Settings</h3>
         <form onsubmit="saveSettings(event)">
           <div class="grid-2">
-            <div class="form-group">
-              <label>Website Name</label>
-              <input type="text" id="cfg-name" placeholder="The REDDY.ac" required />
-            </div>
-            <div class="form-group">
-              <label>Marquee Ticker Text</label>
-              <input type="text" id="cfg-ticker" placeholder="Welcome to The REDDY.ac" required />
-            </div>
+            <div class="form-group"><label>Website Name</label><input type="text" id="cfg-name" placeholder="The REDDY.ac" required /></div>
+            <div class="form-group"><label>Marquee Ticker Text</label><input type="text" id="cfg-ticker" placeholder="Welcome to The REDDY.ac" required /></div>
           </div>
-          <button type="submit" class="btn btn-green">
-            <i class="fa-solid fa-floppy-disk"></i> SAVE SITE SETTINGS
-          </button>
+          <button type="submit" class="btn btn-green"><i class="fa-solid fa-floppy-disk"></i> SAVE SITE SETTINGS</button>
         </form>
       </div>
     </div>
@@ -194,6 +159,8 @@
       getFirestore, doc, setDoc, updateDoc, deleteDoc,
       collection, addDoc, onSnapshot, query, orderBy, increment
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const ADMIN_EMAIL = "jaatankit51690@gmail.com";
 
     const firebaseConfig = {
       apiKey: "AIzaSyA-4OXdUJSNegEPYSR3JZY9bKx_k8B0sn4",
@@ -220,7 +187,6 @@
       toastTimer = setTimeout(() => t.classList.add("hidden"), 3000);
     }
 
-    // Compress uploaded QR image so it saves fast inside Firestore (< 150KB)
     window.previewQRFile = (input) => {
       const file = input.files && input.files[0];
       if (!file) return;
@@ -314,8 +280,16 @@
 
     window.adminLogin = async (e) => {
       e.preventDefault();
+      const email = document.getElementById("a-email").value.trim().toLowerCase();
+      const pass = document.getElementById("a-pass").value;
+
+      if (email !== ADMIN_EMAIL) {
+        notify("Access Denied: Only Admin Gmail can login!", true);
+        return;
+      }
+
       try {
-        await signInWithEmailAndPassword(auth, document.getElementById("a-email").value.trim(), document.getElementById("a-pass").value);
+        await signInWithEmailAndPassword(auth, email, pass);
         document.getElementById("admin-login").classList.add("hidden");
         document.getElementById("admin-panel").classList.remove("hidden");
         startListeners();
