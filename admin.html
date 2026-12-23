@@ -12,31 +12,47 @@
     .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
     .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 18px; margin-bottom: 14px; }
     .login-card { width: 100%; max-width: 370px; }
-    .topbar { background: #80001e; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+    .topbar { background: #80001e; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50; }
     .container { max-width: 1050px; margin: 0 auto; padding: 14px; }
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .tab-btn { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 9px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
     .tab-btn.active { background: #80001e; color: #fff; border-color: #80001e; }
     .form-group { margin-bottom: 10px; }
     label { display: block; font-size: 12px; color: #cbd5e1; margin-bottom: 4px; font-weight: 600; }
-    input { width: 100%; padding: 9px 10px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 13px; }
-    .btn { padding: 8px 12px; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 12px; display: inline-flex; align-items: center; gap: 5px; }
+    input, textarea { width: 100%; padding: 9px 10px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 13px; }
+    input[type="file"] { padding: 7px; cursor: pointer; }
+    .btn { padding: 9px 14px; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .btn-green { background: #16a34a; color: #fff; }
     .btn-red { background: #dc2626; color: #fff; }
     .btn-blue { background: #2563eb; color: #fff; }
     .btn-maroon { background: #80001e; color: #fff; }
+    .btn-sm { padding: 5px 8px; font-size: 11px; }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    th, td { padding: 9px 8px; text-align: left; border-bottom: 1px solid #334155; }
+    th, td { padding: 9px 8px; text-align: left; border-bottom: 1px solid #334155; vertical-align: middle; }
     th { background: #0f172a; color: #94a3b8; }
     .badge { padding: 3px 7px; border-radius: 4px; font-size: 10px; font-weight: 800; text-transform: uppercase; }
     .b-pending { background: #78350f; color: #fde68a; }
     .b-approved { background: #14532d; color: #bbf7d0; }
     .b-rejected { background: #7f1d1d; color: #fecaca; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .qr-preview-box {
+      background: #0f172a; border: 1px dashed #475569; border-radius: 8px;
+      padding: 10px; text-align: center; margin-bottom: 10px;
+    }
+    .qr-preview-box img { max-width: 150px; max-height: 150px; border-radius: 6px; border: 1px solid #334155; }
+    .qr-thumb { width: 42px; height: 42px; object-fit: cover; border-radius: 4px; border: 1px solid #475569; }
+    .toast {
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+      background: #16a34a; color: #fff; padding: 10px 18px; border-radius: 8px;
+      font-size: 13px; font-weight: 700; z-index: 9999; box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+    .toast.err { background: #dc2626; }
   </style>
 </head>
 <body>
+
+  <div id="toast" class="toast hidden"></div>
 
   <!-- ADMIN LOGIN -->
   <div id="admin-login" class="login-wrap">
@@ -52,7 +68,7 @@
           <label>Password</label>
           <input type="password" id="a-pass" placeholder="Enter password" required />
         </div>
-        <button type="submit" class="btn btn-maroon" style="width:100%;justify-content:center;padding:10px;">
+        <button type="submit" class="btn btn-maroon" style="width:100%;padding:10px;">
           <i class="fa-solid fa-right-to-bracket"></i> LOGIN
         </button>
       </form>
@@ -63,7 +79,7 @@
   <div id="admin-panel" class="hidden">
     <div class="topbar">
       <h3><i class="fa-solid fa-gauge-high"></i> The REDDY .ac — Admin Panel</h3>
-      <button class="btn btn-red" onclick="adminLogout()"><i class="fa-solid fa-power-off"></i> Logout</button>
+      <button class="btn btn-red btn-sm" onclick="adminLogout()"><i class="fa-solid fa-power-off"></i> Logout</button>
     </div>
 
     <div class="container">
@@ -96,22 +112,54 @@
         </div>
       </div>
 
-      <!-- QR & BANK METHODS -->
+      <!-- QR & BANK METHODS (DIRECT PHOTO UPLOAD + EDIT + SAVE) -->
       <div id="tab-qr" class="card hidden">
-        <h3 style="margin-bottom:10px;">Add New QR Code / Bank Account</h3>
-        <form onsubmit="addQR(event)" style="margin-bottom:14px;">
+        <h3 id="qr-form-heading" style="margin-bottom:10px;">Add New QR Code / Bank Account</h3>
+        <form onsubmit="saveQR(event)" style="margin-bottom:16px;">
+          <input type="hidden" id="qr-edit-id" value="" />
           <div class="grid-2">
-            <div class="form-group"><label>Display Name (e.g. BharatPe 1)</label><input type="text" id="qr-title" required /></div>
-            <div class="form-group"><label>UPI ID / Bank Account</label><input type="text" id="qr-upi" required /></div>
-            <div class="form-group"><label>Minimum Amount (₹)</label><input type="number" id="qr-min" value="300" required /></div>
-            <div class="form-group"><label>Maximum Amount (₹)</label><input type="number" id="qr-max" value="100000" required /></div>
+            <div class="form-group">
+              <label>Display Name (e.g. BharatPe 1)</label>
+              <input type="text" id="qr-title" placeholder="BharatPe QR" required />
+            </div>
+            <div class="form-group">
+              <label>UPI ID / Bank Account</label>
+              <input type="text" id="qr-upi" placeholder="yourname@upi" required />
+            </div>
+            <div class="form-group">
+              <label>Minimum Amount (₹)</label>
+              <input type="number" id="qr-min" value="300" required />
+            </div>
+            <div class="form-group">
+              <label>Maximum Amount (₹)</label>
+              <input type="number" id="qr-max" value="100000" required />
+            </div>
           </div>
-          <div class="form-group"><label>QR Image URL (https://...)</label><input type="url" id="qr-img" placeholder="Paste direct image link" /></div>
-          <button type="submit" class="btn btn-green"><i class="fa-solid fa-plus"></i> Add Payment Method</button>
+
+          <div class="form-group">
+            <label><i class="fa-solid fa-image"></i> Upload QR Code Photo (From Gallery / Device)</label>
+            <input type="file" id="qr-file" accept="image/*" onchange="previewQRFile(this)" />
+          </div>
+
+          <div id="qr-preview-wrap" class="qr-preview-box hidden">
+            <p style="font-size:11px;color:#94a3b8;margin-bottom:6px;">QR Preview (Ready to Save)</p>
+            <img id="qr-preview-img" src="" alt="QR Preview" />
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="submit" id="qr-save-btn" class="btn btn-green">
+              <i class="fa-solid fa-floppy-disk"></i> SAVE & PUBLISH QR
+            </button>
+            <button type="button" id="qr-cancel-btn" class="btn btn-red hidden" onclick="resetQRForm()">
+              <i class="fa-solid fa-xmark"></i> Cancel Edit
+            </button>
+          </div>
         </form>
+
+        <h4 style="margin-bottom:8px;color:#cbd5e1;">Saved QR Codes & Payment Methods (Live on Website)</h4>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Name</th><th>UPI / Account</th><th>Min / Max</th><th>Action</th></tr></thead>
+            <thead><tr><th>QR Photo</th><th>Name</th><th>UPI / Account</th><th>Min / Max</th><th>Action</th></tr></thead>
             <tbody id="adm-qr-list"></tbody>
           </table>
         </div>
@@ -122,10 +170,18 @@
         <h3 style="margin-bottom:10px;">Website Settings</h3>
         <form onsubmit="saveSettings(event)">
           <div class="grid-2">
-            <div class="form-group"><label>Website Name</label><input type="text" id="cfg-name" placeholder="The REDDY.ac" required /></div>
-            <div class="form-group"><label>Marquee Ticker Text</label><input type="text" id="cfg-ticker" placeholder="Welcome to The REDDY.ac" required /></div>
+            <div class="form-group">
+              <label>Website Name</label>
+              <input type="text" id="cfg-name" placeholder="The REDDY.ac" required />
+            </div>
+            <div class="form-group">
+              <label>Marquee Ticker Text</label>
+              <input type="text" id="cfg-ticker" placeholder="Welcome to The REDDY.ac" required />
+            </div>
           </div>
-          <button type="submit" class="btn btn-blue"><i class="fa-solid fa-floppy-disk"></i> Save Changes</button>
+          <button type="submit" class="btn btn-green">
+            <i class="fa-solid fa-floppy-disk"></i> SAVE SITE SETTINGS
+          </button>
         </form>
       </div>
     </div>
@@ -152,6 +208,110 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
+    let currentQRBase64 = "";
+    let cachedQRs = [];
+    let toastTimer;
+
+    function notify(msg, isErr = false) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.className = "toast" + (isErr ? " err" : "");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add("hidden"), 3000);
+    }
+
+    // Compress uploaded QR image so it saves fast inside Firestore (< 150KB)
+    window.previewQRFile = (input) => {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const MAX = 450;
+          let w = img.width, h = img.height;
+          if (w > h && w > MAX) { h = Math.round(h * MAX / w); w = MAX; }
+          else if (h >= w && h > MAX) { w = Math.round(w * MAX / h); h = MAX; }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          currentQRBase64 = canvas.toDataURL("image/jpeg", 0.8);
+          document.getElementById("qr-preview-img").src = currentQRBase64;
+          document.getElementById("qr-preview-wrap").classList.remove("hidden");
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.resetQRForm = () => {
+      document.getElementById("qr-edit-id").value = "";
+      document.getElementById("qr-title").value = "";
+      document.getElementById("qr-upi").value = "";
+      document.getElementById("qr-min").value = "300";
+      document.getElementById("qr-max").value = "100000";
+      document.getElementById("qr-file").value = "";
+      currentQRBase64 = "";
+      document.getElementById("qr-preview-wrap").classList.add("hidden");
+      document.getElementById("qr-form-heading").textContent = "Add New QR Code / Bank Account";
+      document.getElementById("qr-save-btn").innerHTML = '<i class="fa-solid fa-floppy-disk"></i> SAVE & PUBLISH QR';
+      document.getElementById("qr-cancel-btn").classList.add("hidden");
+    };
+
+    window.editQR = (id) => {
+      const q = cachedQRs.find(x => x.id === id);
+      if (!q) return;
+      document.getElementById("qr-edit-id").value = q.id;
+      document.getElementById("qr-title").value = q.title || "";
+      document.getElementById("qr-upi").value = q.upi || "";
+      document.getElementById("qr-min").value = q.min || 300;
+      document.getElementById("qr-max").value = q.max || 100000;
+      currentQRBase64 = q.img || "";
+      if (currentQRBase64) {
+        document.getElementById("qr-preview-img").src = currentQRBase64;
+        document.getElementById("qr-preview-wrap").classList.remove("hidden");
+      } else {
+        document.getElementById("qr-preview-wrap").classList.add("hidden");
+      }
+      document.getElementById("qr-form-heading").textContent = "Edit QR Code / Payment Method";
+      document.getElementById("qr-save-btn").innerHTML = '<i class="fa-solid fa-floppy-disk"></i> UPDATE & SAVE CHANGES';
+      document.getElementById("qr-cancel-btn").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.saveQR = async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById("qr-edit-id").value.trim();
+      const payload = {
+        title: document.getElementById("qr-title").value.trim(),
+        upi: document.getElementById("qr-upi").value.trim(),
+        min: Number(document.getElementById("qr-min").value) || 300,
+        max: Number(document.getElementById("qr-max").value) || 100000,
+        img: currentQRBase64 || "",
+        updatedAt: Date.now()
+      };
+      try {
+        if (editId) {
+          await updateDoc(doc(db, "payment_methods", editId), payload);
+          notify("QR updated & saved live on website!");
+        } else {
+          payload.createdAt = Date.now();
+          await addDoc(collection(db, "payment_methods"), payload);
+          notify("New QR saved & published live on website!");
+        }
+        window.resetQRForm();
+      } catch (err) {
+        notify("Error saving QR: " + err.message, true);
+      }
+    };
+
+    window.delQR = async (id) => {
+      if (!confirm("Delete this QR / Payment Method?")) return;
+      await deleteDoc(doc(db, "payment_methods", id));
+      notify("QR deleted!");
+    };
+
     window.adminLogin = async (e) => {
       e.preventDefault();
       try {
@@ -159,8 +319,8 @@
         document.getElementById("admin-login").classList.add("hidden");
         document.getElementById("admin-panel").classList.remove("hidden");
         startListeners();
-      } catch {
-        alert("Invalid Admin Gmail or Password!");
+      } catch (err) {
+        notify("Invalid Admin Gmail or Password!", true);
       }
     };
 
@@ -183,8 +343,8 @@
           const b = x.status === "Approved" ? "b-approved" : x.status === "Rejected" ? "b-rejected" : "b-pending";
           const acts = x.status === "Pending"
             ? `<div style="margin-top:4px;display:flex;gap:4px;">
-                 <button class="btn btn-green" onclick="actDep('${d.id}','${x.uid}',${x.amt},'Approved')">Approve</button>
-                 <button class="btn btn-red" onclick="actDep('${d.id}','${x.uid}',${x.amt},'Rejected')">Reject</button>
+                 <button class="btn btn-green btn-sm" onclick="actDep('${d.id}','${x.uid}',${x.amt},'Approved')">Approve</button>
+                 <button class="btn btn-red btn-sm" onclick="actDep('${d.id}','${x.uid}',${x.amt},'Rejected')">Reject</button>
                </div>` : "";
           return `<tr><td><b>${x.username}</b></td><td>${x.txnId}<br><small>${x.dt}</small></td><td><b>₹${x.amt}</b></td><td>${x.utr}<br><small>${x.proof || ""}</small></td><td><span class="badge ${b}">${x.status}</span>${acts}</td></tr>`;
         }).join("") || `<tr><td colspan="5" style="text-align:center;color:#94a3b8;">No deposit requests</td></tr>`;
@@ -196,18 +356,28 @@
           const b = x.status === "Approved" ? "b-approved" : x.status === "Rejected" ? "b-rejected" : "b-pending";
           const acts = x.status === "Pending"
             ? `<div style="margin-top:4px;display:flex;gap:4px;">
-                 <button class="btn btn-green" onclick="actWd('${d.id}','${x.uid}',${x.amt},'Approved')">Approve</button>
-                 <button class="btn btn-red" onclick="actWd('${d.id}','${x.uid}',${x.amt},'Rejected')">Reject</button>
+                 <button class="btn btn-green btn-sm" onclick="actWd('${d.id}','${x.uid}',${x.amt},'Approved')">Approve</button>
+                 <button class="btn btn-red btn-sm" onclick="actWd('${d.id}','${x.uid}',${x.amt},'Rejected')">Reject</button>
                </div>` : "";
           return `<tr><td><b>${x.username}</b></td><td>${x.txnId}<br><small>${x.dt}</small></td><td><b>₹${x.amt}</b></td><td>${x.acc}</td><td><span class="badge ${b}">${x.status}</span>${acts}</td></tr>`;
         }).join("") || `<tr><td colspan="5" style="text-align:center;color:#94a3b8;">No withdrawal requests</td></tr>`;
       });
 
       onSnapshot(collection(db, "payment_methods"), (snap) => {
-        document.getElementById("adm-qr-list").innerHTML = snap.docs.map(d => {
-          const x = d.data();
-          return `<tr><td><b>${x.title}</b></td><td>${x.upi}</td><td>₹${x.min} – ₹${x.max}</td><td><button class="btn btn-red" onclick="delQR('${d.id}')">Delete</button></td></tr>`;
-        }).join("") || `<tr><td colspan="4" style="text-align:center;color:#94a3b8;">No payment methods added</td></tr>`;
+        cachedQRs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        document.getElementById("adm-qr-list").innerHTML = cachedQRs.map(x => {
+          const thumb = x.img ? `<img src="${x.img}" class="qr-thumb" alt="QR" />` : `<span style="color:#64748b;font-size:11px;">No Photo</span>`;
+          return `<tr>
+            <td>${thumb}</td>
+            <td><b>${x.title}</b></td>
+            <td>${x.upi}</td>
+            <td>₹${x.min} – ₹${x.max}</td>
+            <td style="white-space:nowrap;">
+              <button class="btn btn-blue btn-sm" onclick="editQR('${x.id}')"><i class="fa-solid fa-pen"></i> Edit</button>
+              <button class="btn btn-red btn-sm" onclick="delQR('${x.id}')"><i class="fa-solid fa-trash"></i></button>
+            </td>
+          </tr>`;
+        }).join("") || `<tr><td colspan="5" style="text-align:center;color:#94a3b8;">No payment methods added</td></tr>`;
       });
 
       onSnapshot(doc(db, "settings", "site"), (snap) => {
@@ -221,31 +391,24 @@
     window.actDep = async (id, uid, amt, status) => {
       await updateDoc(doc(db, "deposits", id), { status });
       if (status === "Approved") await setDoc(doc(db, "users", uid), { balance: increment(Number(amt)) }, { merge: true });
+      notify("Deposit " + status + "!");
     };
     window.actWd = async (id, uid, amt, status) => {
       await updateDoc(doc(db, "withdrawals", id), { status });
       if (status === "Approved") await setDoc(doc(db, "users", uid), { balance: increment(-Number(amt)) }, { merge: true });
+      notify("Withdrawal " + status + "!");
     };
-    window.addQR = async (e) => {
-      e.preventDefault();
-      await addDoc(collection(db, "payment_methods"), {
-        title: document.getElementById("qr-title").value.trim(),
-        upi: document.getElementById("qr-upi").value.trim(),
-        min: Number(document.getElementById("qr-min").value) || 300,
-        max: Number(document.getElementById("qr-max").value) || 100000,
-        img: document.getElementById("qr-img").value.trim(),
-        createdAt: Date.now()
-      });
-      e.target.reset();
-    };
-    window.delQR = async (id) => deleteDoc(doc(db, "payment_methods", id));
     window.saveSettings = async (e) => {
       e.preventDefault();
-      await setDoc(doc(db, "settings", "site"), {
-        siteName: document.getElementById("cfg-name").value.trim(),
-        ticker: document.getElementById("cfg-ticker").value.trim()
-      }, { merge: true });
-      alert("Site settings saved!");
+      try {
+        await setDoc(doc(db, "settings", "site"), {
+          siteName: document.getElementById("cfg-name").value.trim(),
+          ticker: document.getElementById("cfg-ticker").value.trim()
+        }, { merge: true });
+        notify("Site settings saved & live on website!");
+      } catch (err) {
+        notify("Error saving settings: " + err.message, true);
+      }
     };
   </script>
 </body>
