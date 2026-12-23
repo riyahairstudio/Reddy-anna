@@ -404,20 +404,21 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
+    // Direct root folder paths matching your GitHub screenshot
     const FEATURED_GAMES = [
-      { title: "COCK FIGHT", icon: "fa-fire", cls: "g-1", img: "images/cockfight.jpg", info: "Live Arena Table" },
-      { title: "MARBLE RUN", icon: "fa-circle-dot", cls: "g-2", img: "images/marblerun.jpg", info: "Speed Race Table" },
-      { title: "AVIATOR", icon: "fa-plane-up", cls: "g-3", img: "images/aviator.jpg", info: "Crash Multiplier" },
-      { title: "BIKINI GAMES", icon: "fa-sun", cls: "g-4", img: "images/bikini.jpg", info: "Featured Slot" },
-      { title: "LIGHTNING", icon: "fa-bolt", cls: "g-5", img: "images/lightning.jpg", info: "High Multiplier" },
-      { title: "MINES", icon: "fa-bomb", cls: "g-6", img: "images/mines.jpg", info: "Instant Grid" },
-      { title: "TEEN PATTI", icon: "fa-diamond", cls: "g-7", img: "images/teenpatti.jpg", info: "20-20 Live Table" },
-      { title: "ROULETTE", icon: "fa-dharmachakra", cls: "g-8", img: "images/roulette.jpg", info: "Live Wheel" }
+      { title: "COCK FIGHT", icon: "fa-fire", cls: "g-1", img: "cockfight.jpg", info: "Live Arena Table" },
+      { title: "MARBLE RUN", icon: "fa-circle-dot", cls: "g-2", img: "marblerun.jpg", info: "Speed Race Table" },
+      { title: "AVIATOR", icon: "fa-plane-up", cls: "g-3", img: "aviator.jpg", info: "Crash Multiplier" },
+      { title: "BIKINI GAMES", icon: "fa-sun", cls: "g-4", img: "bikini.jpg", info: "Featured Slot" },
+      { title: "LIGHTNING", icon: "fa-bolt", cls: "g-5", img: "lightning.jpg", info: "High Multiplier" },
+      { title: "MINES", icon: "fa-bomb", cls: "g-6", img: "mines.jpg", info: "Instant Grid" },
+      { title: "TEEN PATTI", icon: "fa-diamond", cls: "g-7", img: "teenpatti.jpg", info: "20-20 Live Table" },
+      { title: "ROULETTE", icon: "fa-dharmachakra", cls: "g-8", img: "roulette.jpg", info: "Live Wheel" }
     ];
     const NEW_LAUNCH_GAMES = [
-      { title: "MARBLE PLINKO", icon: "fa-cubes", cls: "g-7", img: "images/plinko.jpg", info: "New Release • Live" },
-      { title: "ROLLING DUNES", icon: "fa-mountain-sun", cls: "g-2", img: "images/dunes.jpg", info: "New Release • Live" },
-      { title: "SNAKE CLASSIC", icon: "fa-worm", cls: "g-1", img: "images/snake.jpg", info: "New Release • Live" }
+      { title: "MARBLE PLINKO", icon: "fa-cubes", cls: "g-7", img: "plinko.jpg", info: "New Release • Live" },
+      { title: "ROLLING DUNES", icon: "fa-mountain-sun", cls: "g-2", img: "dunes.jpg", info: "New Release • Live" },
+      { title: "SNAKE CLASSIC", icon: "fa-worm", cls: "g-1", img: "snake.jpg", info: "New Release • Live" }
     ];
     const EVENTS = [
       { id: 1, sport: "CRICKET", league: "(TWENTY20 BIG BASH)", title: "SYDNEY SIXERS V MELBOURNE RENEGADES", live: true, o1: 4.00, o2: 4.10, o3: 1.32, o4: 1.33 },
@@ -434,7 +435,6 @@
       selectedQR: { title: "UPI", upi: "reddy.pay@upi", min: 300, max: 100000, img: "" }
     };
 
-    // SIGN UP: Strictly UNIQUE username check
     window.handleUserSignup = async (e) => {
       e.preventDefault();
       const rawUsername = document.getElementById("signup-username").value.trim();
@@ -447,17 +447,13 @@
       }
 
       try {
-        // 1. Check if username already exists
         const unameRef = doc(db, "usernames", usernameKey);
         const unameSnap = await getDoc(unameRef);
         if (unameSnap.exists()) {
           return window.showToast("Username already taken! Please choose another.");
         }
 
-        // 2. Create Firebase Auth account
         const cred = await createUserWithEmailAndPassword(auth, email, pass);
-
-        // 3. Reserve username & create user document
         await setDoc(unameRef, { uid: cred.user.uid, username: rawUsername, createdAt: Date.now() });
         await setDoc(doc(db, "users", cred.user.uid), {
           username: rawUsername,
@@ -500,7 +496,6 @@
       state.uid = user.uid;
       state.email = user.email;
 
-      // Show Admin Panel link ONLY to Jaatankit51690@gmail.com
       const adminLink = document.getElementById("admin-footer-link");
       if (adminLink) {
         adminLink.classList.toggle("hidden", user.email.toLowerCase() !== ADMIN_EMAIL);
@@ -517,7 +512,6 @@
         state.username = d.username || user.email.split("@")[0];
         state.balance = Number(d.balance) || 0;
         state.exp = Number(d.exp) || 0;
-        // Top corner pill shows exact USERNAME
         document.getElementById("hdr-user").textContent = state.username;
         document.getElementById("drw-hi").textContent = "Hi, " + state.username;
         document.getElementById("drw-name").textContent = state.username;
