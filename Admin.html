@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — The REDDY .ac</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #0f172a; color: #f1f5f9; min-height: 100vh; }
+    .hidden { display: none !important; }
+    .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 18px; margin-bottom: 14px; }
+    .login-card { width: 100%; max-width: 370px; }
+    .topbar { background: #80001e; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 1050px; margin: 0 auto; padding: 14px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tab-btn { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 9px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
+    .tab-btn.active { background: #80001e; color: #fff; border-color: #80001e; }
+    .form-group { margin-bottom: 10px; }
+    label { display: block; font-size: 12px; color: #cbd5e1; margin-bottom: 4px; font-weight: 600; }
+    input { width: 100%; padding: 9px 10px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 13px; }
+    .btn { padding: 8px 12px; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 12px; display: inline-flex; align-items: center; gap: 5px; }
+    .btn-green { background: #16a34a; color: #fff; }
+    .btn-red { background: #dc2626; color: #fff; }
+    .btn-blue { background: #2563eb; color: #fff; }
+    .btn-maroon { background: #80001e; color: #fff; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 9px 8px; text-align: left; border-bottom: 1px solid #334155; }
+    th { background: #0f172a; color: #94a3b8; }
+    .badge { padding: 3px 7px; border-radius: 4px; font-size: 10px; font-weight: 800; text-transform: uppercase; }
+    .b-pending { background: #78350f; color: #fde68a; }
+    .b-approved { background: #14532d; color: #bbf7d0; }
+    .b-rejected { background: #7f1d1d; color: #fecaca; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  </style>
+</head>
+<body>
+
+  <!-- ADMIN LOGIN -->
+  <div id="admin-login" class="login-wrap">
+    <div class="card login-card">
+      <h2 style="margin-bottom:6px;"><i class="fa-solid fa-shield-halved"></i> Admin Login</h2>
+      <p style="font-size:12px;color:#94a3b8;margin-bottom:14px;">Login with your Firebase Admin Gmail & Password.</p>
+      <form onsubmit="adminLogin(event)">
+        <div class="form-group">
+          <label>Admin Gmail</label>
+          <input type="email" id="a-email" placeholder="yourname@gmail.com" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="a-pass" placeholder="Enter password" required />
+        </div>
+        <button type="submit" class="btn btn-maroon" style="width:100%;justify-content:center;padding:10px;">
+          <i class="fa-solid fa-right-to-bracket"></i> LOGIN
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN DASHBOARD -->
+  <div id="admin-panel" class="hidden">
+    <div class="topbar">
+      <h3><i class="fa-solid fa-gauge-high"></i> The REDDY .ac — Admin Panel</h3>
+      <button class="btn btn-red" onclick="adminLogout()"><i class="fa-solid fa-power-off"></i> Logout</button>
+    </div>
+
+    <div class="container">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('deposits', this)"><i class="fa-solid fa-wallet"></i> Deposits</button>
+        <button class="tab-btn" onclick="showTab('withdrawals', this)"><i class="fa-solid fa-building-columns"></i> Withdrawals</button>
+        <button class="tab-btn" onclick="showTab('qr', this)"><i class="fa-solid fa-qrcode"></i> QR & Banks</button>
+        <button class="tab-btn" onclick="showTab('settings', this)"><i class="fa-solid fa-gear"></i> Site Settings</button>
+      </div>
+
+      <!-- DEPOSITS -->
+      <div id="tab-deposits" class="card">
+        <h3 style="margin-bottom:10px;">Deposit Requests</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>User</th><th>TXN / Date</th><th>Amount</th><th>UTR / Proof</th><th>Status / Action</th></tr></thead>
+            <tbody id="adm-dep-list"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- WITHDRAWALS -->
+      <div id="tab-withdrawals" class="card hidden">
+        <h3 style="margin-bottom:10px;">Withdrawal Requests</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>User</th><th>TXN / Date</th><th>Amount</th><th>Account</th><th>Status / Action</th></tr></thead>
+            <tbody id="adm-wd-list"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- QR & BANK METHODS -->
+      <div id="tab-qr" class="card hidden">
+        <h3 style="margin-bottom:10px;">Add New QR Code / Bank Account</h3>
+        <form onsubmit="addQR(event)" style="margin-bottom:14px;">
+          <div class="grid-2">
+            <div class="form-group"><label>Display Name (e.g. BharatPe 1)</label><input type="text" id="qr-title" required /></div>
+            <div class="form-group"><label>UPI ID / Bank Account</label><input type="text" id="qr-upi" required /></div>
+            <div class="form-group"><label>Minimum Amount (₹)</label><input type="number" id="qr-min" value="300" required /></div>
+            <div class="form-group"><label>Maximum Amount (₹)</label><input type="number" id="qr-max" value="100000" required /></div>
+          </div>
+          <div class="form-group"><label>QR Image URL (https://...)</label><input type="url" id="qr-img" placeholder="Paste direct image link" /></div>
+          <button type="submit" class="btn btn-green"><i class="fa-solid fa-plus"></i> Add Payment Method</button>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>UPI / Account</th><th>Min / Max</th><th>Action</th></tr></thead>
+            <tbody id="adm-qr-list"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SITE SETTINGS -->
+      <div id="tab-settings" class="card hidden">
+        <h3 style="margin-bottom:10px;">Website Settings</h3>
+        <form onsubmit="saveSettings(event)">
+          <div class="grid-2">
+            <div class="form-group"><label>Website Name</label><input type="text" id="cfg-name" placeholder="The REDDY.ac" required /></div>
+            <div class="form-group"><label>Marquee Ticker Text</label><input type="text" id="cfg-ticker" placeholder="Welcome to The REDDY.ac" required /></div>
+          </div>
+          <button type="submit" class="btn btn-blue"><i class="fa-solid fa-floppy-disk"></i> Save Changes</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, doc, setDoc, updateDoc, deleteDoc,
+      collection, addDoc, onSnapshot, query, orderBy, increment
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyA-4OXdUJSNegEPYSR3JZY9bKx_k8B0sn4",
+      authDomain: "the-reddy.firebaseapp.com",
+      projectId: "the-reddy",
+      storageBucket: "the-reddy.firebasestorage.app",
+      messagingSenderId: "186021498355",
+      appId: "1:186021498355:web:f4b7b070838364bbf09686"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    window.adminLogin = async (e) => {
+      e.preventDefault();
+      try {
+        await signInWithEmailAndPassword(auth, document.getElementById("a-email").value.trim(), document.getElementById("a-pass").value);
+        document.getElementById("admin-login").classList.add("hidden");
+        document.getElementById("admin-panel").classList.remove("hidden");
+        startListeners();
+      } catch {
+        alert("Invalid Admin Gmail or Password!");
+      }
+    };
+
+    window.adminLogout = async () => {
+      await signOut(auth);
+      location.reload();
+    };
+
+    window.showTab = (name, btn) => {
+      document.querySelectorAll("[id^='tab-']").forEach(el => el.classList.add("hidden"));
+      document.getElementById("tab-" + name).classList.remove("hidden");
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    };
+
+    function startListeners() {
+      onSnapshot(query(collection(db, "deposits"), orderBy("createdAt", "desc")), (snap) => {
+        document.getElementById("adm-dep-list").innerHTML = snap.docs.map(d => {
+          const x = d.data();
+          const b = x.status === "Approved" ? "b-approved" : x.status === "Rejected" ? "b-rejected" : "b-pending";
+          const acts = x.status === "Pending"
+            ? `<div style="margin-top:4px;display:flex;gap:4px;">
+                 <button class="btn btn-green" onclick="actDep('${d.id}','${x.uid}',${x.amt},'Approved')">Approve</button>
+                 <button class="btn btn-red" onclick="actDep('${d.id}','${x.uid}',${x.amt},'Rejected')">Reject</button>
+               </div>` : "";
+          return `<tr><td><b>${x.username}</b></td><td>${x.txnId}<br><small>${x.dt}</small></td><td><b>₹${x.amt}</b></td><td>${x.utr}<br><small>${x.proof || ""}</small></td><td><span class="badge ${b}">${x.status}</span>${acts}</td></tr>`;
+        }).join("") || `<tr><td colspan="5" style="text-align:center;color:#94a3b8;">No deposit requests</td></tr>`;
+      });
+
+      onSnapshot(query(collection(db, "withdrawals"), orderBy("createdAt", "desc")), (snap) => {
+        document.getElementById("adm-wd-list").innerHTML = snap.docs.map(d => {
+          const x = d.data();
+          const b = x.status === "Approved" ? "b-approved" : x.status === "Rejected" ? "b-rejected" : "b-pending";
+          const acts = x.status === "Pending"
+            ? `<div style="margin-top:4px;display:flex;gap:4px;">
+                 <button class="btn btn-green" onclick="actWd('${d.id}','${x.uid}',${x.amt},'Approved')">Approve</button>
+                 <button class="btn btn-red" onclick="actWd('${d.id}','${x.uid}',${x.amt},'Rejected')">Reject</button>
+               </div>` : "";
+          return `<tr><td><b>${x.username}</b></td><td>${x.txnId}<br><small>${x.dt}</small></td><td><b>₹${x.amt}</b></td><td>${x.acc}</td><td><span class="badge ${b}">${x.status}</span>${acts}</td></tr>`;
+        }).join("") || `<tr><td colspan="5" style="text-align:center;color:#94a3b8;">No withdrawal requests</td></tr>`;
+      });
+
+      onSnapshot(collection(db, "payment_methods"), (snap) => {
+        document.getElementById("adm-qr-list").innerHTML = snap.docs.map(d => {
+          const x = d.data();
+          return `<tr><td><b>${x.title}</b></td><td>${x.upi}</td><td>₹${x.min} – ₹${x.max}</td><td><button class="btn btn-red" onclick="delQR('${d.id}')">Delete</button></td></tr>`;
+        }).join("") || `<tr><td colspan="4" style="text-align:center;color:#94a3b8;">No payment methods added</td></tr>`;
+      });
+
+      onSnapshot(doc(db, "settings", "site"), (snap) => {
+        if (!snap.exists()) return;
+        const d = snap.data();
+        if (d.siteName) document.getElementById("cfg-name").value = d.siteName;
+        if (d.ticker) document.getElementById("cfg-ticker").value = d.ticker;
+      });
+    }
+
+    window.actDep = async (id, uid, amt, status) => {
+      await updateDoc(doc(db, "deposits", id), { status });
+      if (status === "Approved") await setDoc(doc(db, "users", uid), { balance: increment(Number(amt)) }, { merge: true });
+    };
+    window.actWd = async (id, uid, amt, status) => {
+      await updateDoc(doc(db, "withdrawals", id), { status });
+      if (status === "Approved") await setDoc(doc(db, "users", uid), { balance: increment(-Number(amt)) }, { merge: true });
+    };
+    window.addQR = async (e) => {
+      e.preventDefault();
+      await addDoc(collection(db, "payment_methods"), {
+        title: document.getElementById("qr-title").value.trim(),
+        upi: document.getElementById("qr-upi").value.trim(),
+        min: Number(document.getElementById("qr-min").value) || 300,
+        max: Number(document.getElementById("qr-max").value) || 100000,
+        img: document.getElementById("qr-img").value.trim(),
+        createdAt: Date.now()
+      });
+      e.target.reset();
+    };
+    window.delQR = async (id) => deleteDoc(doc(db, "payment_methods", id));
+    window.saveSettings = async (e) => {
+      e.preventDefault();
+      await setDoc(doc(db, "settings", "site"), {
+        siteName: document.getElementById("cfg-name").value.trim(),
+        ticker: document.getElementById("cfg-ticker").value.trim()
+      }, { merge: true });
+      alert("Site settings saved!");
+    };
+  </script>
+</body>
+</html>
