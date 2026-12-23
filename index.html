@@ -45,8 +45,8 @@
       <!-- SIGN UP FORM -->
       <form id="signup-form" class="hidden" onsubmit="handleUserSignup(event)">
         <div class="form-group">
-          <label>Username</label>
-          <input type="text" id="signup-username" class="form-control" placeholder="Choose a username" required />
+          <label>Unique Username</label>
+          <input type="text" id="signup-username" class="form-control" placeholder="Choose a unique username" required />
         </div>
         <div class="form-group">
           <label>Email</label>
@@ -81,7 +81,7 @@
             <strong id="hdr-exp">0</strong>
           </div>
           <button class="user-pill" onclick="toggleDrawer(true)">
-            <span id="hdr-user">User</span> <i class="fa-solid fa-circle-user"></i>
+            <span id="hdr-user">...</span> <i class="fa-solid fa-circle-user"></i>
           </button>
         </div>
       </div>
@@ -258,9 +258,9 @@
       </div>
     </section>
 
-    <!-- FOOTER ADMIN LINK -->
-    <div style="text-align:right; padding: 14px 16px 24px;">
-      <a href="admin.html" style="color:#888;font-size:11px;font-weight:700;text-decoration:underline;">Admin</a>
+    <!-- FOOTER ADMIN LINK (Hidden by default; shown ONLY for Admin Gmail) -->
+    <div id="admin-footer-link" class="hidden" style="text-align:right; padding: 14px 16px 24px;">
+      <a href="admin.html" style="color:#888;font-size:11px;font-weight:700;text-decoration:underline;">Admin Panel</a>
     </div>
 
     <button class="fab-games" onclick="openGameModal('MINI GAMES', 'fa-dice', 'Instant Live Lobby')">
@@ -272,12 +272,12 @@
   <div id="profile-drawer" class="overlay hidden" onclick="toggleDrawer(false)">
     <div class="drawer" onclick="event.stopPropagation()">
       <div class="drawer-head">
-        <span id="drw-hi">Hi, User</span>
+        <span id="drw-hi">Hi, ...</span>
         <i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="toggleDrawer(false)"></i>
       </div>
       <div class="drawer-body">
         <div class="drawer-stat"><span>One Click Bet</span><input type="checkbox" /></div>
-        <div class="drawer-stat"><span>Username:</span><strong id="drw-name">User</strong></div>
+        <div class="drawer-stat"><span>Username:</span><strong id="drw-name">...</strong></div>
         <div class="drawer-stat"><span>Wallet Amount</span><strong id="drw-bal">0.00</strong></div>
         <div class="drawer-stat"><span>Net Exposure</span><strong id="drw-exp">0.00</strong></div>
         <div class="drawer-menu-item" onclick="toggleDrawer(false); openView('home')"><i class="fa-solid fa-house"></i> Home</div>
@@ -357,7 +357,7 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <!-- 1. NORMAL SCRIPT (Hamesha turant chalega, module error se independent) -->
+  <!-- 1. NORMAL SCRIPT -->
   <script>
     function switchAuthMode(mode) {
       var isLogin = mode === "login";
@@ -373,7 +373,7 @@
       t.textContent = msg;
       t.classList.remove("hidden");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(function() { t.classList.add("hidden"); }, 3000);
+      toastTimer = setTimeout(function() { t.classList.add("hidden"); }, 3200);
     }
   </script>
 
@@ -385,9 +385,11 @@
       signOut, onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
-      getFirestore, doc, setDoc, updateDoc,
+      getFirestore, doc, getDoc, setDoc, updateDoc,
       collection, addDoc, onSnapshot, query, where, increment
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const ADMIN_EMAIL = "jaatankit51690@gmail.com";
 
     const firebaseConfig = {
       apiKey: "AIzaSyA-4OXdUJSNegEPYSR3JZY9bKx_k8B0sn4",
@@ -427,22 +429,46 @@
     ];
 
     let state = {
-      uid: null, username: "User", email: "", balance: 0, exp: 0, sport: "ALL",
+      uid: null, username: "", email: "", balance: 0, exp: 0, sport: "ALL",
       activeBet: null, activeGame: null,
       selectedQR: { title: "UPI", upi: "reddy.pay@upi", min: 300, max: 100000, img: "" }
     };
 
+    // SIGN UP: Strictly UNIQUE username check
     window.handleUserSignup = async (e) => {
       e.preventDefault();
-      const username = document.getElementById("signup-username").value.trim();
+      const rawUsername = document.getElementById("signup-username").value.trim();
+      const usernameKey = rawUsername.toLowerCase().replace(/[^a-z0-9_]/g, "");
       const email = document.getElementById("signup-email").value.trim();
       const pass = document.getElementById("signup-password").value;
+
+      if (usernameKey.length < 3) {
+        return window.showToast("Username must be at least 3 letters/numbers.");
+      }
+
       try {
+        // 1. Check if username already exists
+        const unameRef = doc(db, "usernames", usernameKey);
+        const unameSnap = await getDoc(unameRef);
+        if (unameSnap.exists()) {
+          return window.showToast("Username already taken! Please choose another.");
+        }
+
+        // 2. Create Firebase Auth account
         const cred = await createUserWithEmailAndPassword(auth, email, pass);
+
+        // 3. Reserve username & create user document
+        await setDoc(unameRef, { uid: cred.user.uid, username: rawUsername, createdAt: Date.now() });
         await setDoc(doc(db, "users", cred.user.uid), {
-          username, email, balance: 0, exp: 0, createdAt: Date.now()
+          username: rawUsername,
+          usernameKey,
+          email,
+          balance: 0,
+          exp: 0,
+          createdAt: Date.now()
         });
-        window.showToast("Account created! Welcome " + username);
+
+        window.showToast("Account created! Welcome " + rawUsername);
       } catch (err) {
         window.showToast(err.code || err.message);
       }
@@ -473,6 +499,13 @@
       }
       state.uid = user.uid;
       state.email = user.email;
+
+      // Show Admin Panel link ONLY to Jaatankit51690@gmail.com
+      const adminLink = document.getElementById("admin-footer-link");
+      if (adminLink) {
+        adminLink.classList.toggle("hidden", user.email.toLowerCase() !== ADMIN_EMAIL);
+      }
+
       document.getElementById("login-screen").classList.add("hidden");
       document.getElementById("main-app").classList.remove("hidden");
 
@@ -480,11 +513,11 @@
       window.renderMatches();
 
       onSnapshot(doc(db, "users", user.uid), (snap) => {
-        if (!snap.exists()) return;
-        const d = snap.data();
+        const d = snap.exists() ? snap.data() : {};
         state.username = d.username || user.email.split("@")[0];
         state.balance = Number(d.balance) || 0;
         state.exp = Number(d.exp) || 0;
+        // Top corner pill shows exact USERNAME
         document.getElementById("hdr-user").textContent = state.username;
         document.getElementById("drw-hi").textContent = "Hi, " + state.username;
         document.getElementById("drw-name").textContent = state.username;
