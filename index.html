@@ -4,94 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>The REDDY .ac — Sports & Gaming Exchange</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <link rel="stylesheet" href="style.css" />
-  <style>
-    .auth-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-    .auth-tab {
-      padding: 8px;
-      border-radius: 6px;
-      border: 1px solid #cbd5e1;
-      background: #f1f5f9;
-      color: #334155;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .auth-tab.active {
-      background: #80001e;
-      color: #fff;
-      border-color: #80001e;
-    }
-    .status-badge {
-      display: inline-block;
-      padding: 4px 8px;
-      border-radius: 4px;
-      font-size: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-    }
-    .st-pending { background: #fef3c7; color: #b45309; border: 1px solid #f59e0b; }
-    .st-approved { background: #dcfce7; color: #15803d; border: 1px solid #22c55e; }
-    .st-rejected { background: #fee2e2; color: #b91c1c; border: 1px solid #ef4444; }
-    .dep-success-banner {
-      position: fixed;
-      top: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #16a34a;
-      color: #fff;
-      padding: 12px 18px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      z-index: 9999;
-      width: 92%;
-      max-width: 420px;
-      box-shadow: 0 8px 24px rgba(22, 163, 74, 0.45);
-      text-align: center;
-      border: 1px solid #86efac;
-    }
-    .admin-row {
-      padding: 8px;
-      border: 1px solid #e2e8f0;
-      border-radius: 6px;
-      margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 12px;
-    }
-    .adm-btn {
-      border: none;
-      border-radius: 4px;
-      padding: 4px 8px;
-      font-size: 11px;
-      font-weight: 800;
-      color: #fff;
-      cursor: pointer;
-    }
-  </style>
 </head>
 <body>
 
   <!-- GREEN SUCCESS BANNER -->
   <div id="dep-success-banner" class="dep-success-banner hidden">
-    ✓ Your deposit request has been submitted successfully! Status: Pending for admin approval.
+    <i class="fa-solid fa-circle-check"></i> Your deposit request has been submitted successfully! Status: Pending for admin approval.
   </div>
 
-  <!-- 1. LOGIN / SIGN UP SCREEN (Email + Password + Username) -->
+  <!-- 1. LOGIN / SIGN UP SCREEN -->
   <div id="login-screen">
     <div class="login-box">
       <div class="login-brand">
         <div class="brand-logo-text" id="login-site-title">The <span class="red">REDDY</span> <span class="dot">.ac</span></div>
-        <span class="no-otp-pill">✓ Secure Email & Password Login</span>
+        <span class="no-otp-pill"><i class="fa-solid fa-shield-halved"></i> Secure Email & Password Login</span>
       </div>
 
       <div class="auth-tabs">
@@ -109,7 +37,9 @@
           <label>Password</label>
           <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required />
         </div>
-        <button type="submit" class="btn btn-maroon w-100" style="padding:12px;">LOGIN NOW</button>
+        <button type="submit" class="btn btn-maroon w-100" style="padding:12px;">
+          <i class="fa-solid fa-right-to-bracket"></i> LOGIN NOW
+        </button>
       </form>
 
       <!-- SIGN UP FORM -->
@@ -126,7 +56,9 @@
           <label>Password (min 6 characters)</label>
           <input type="password" id="signup-password" class="form-control" minlength="6" placeholder="Create password" required />
         </div>
-        <button type="submit" class="btn btn-green w-100" style="padding:12px;">CREATE ACCOUNT</button>
+        <button type="submit" class="btn btn-green w-100" style="padding:12px;">
+          <i class="fa-solid fa-user-plus"></i> CREATE ACCOUNT
+        </button>
       </form>
     </div>
   </div>
@@ -149,36 +81,36 @@
             <strong id="hdr-exp">0</strong>
           </div>
           <button class="user-pill" onclick="toggleDrawer(true)">
-            <span id="hdr-user">User</span> 👤
+            <span id="hdr-user">User</span> <i class="fa-solid fa-circle-user"></i>
           </button>
         </div>
       </div>
       <div class="ticker-bar">
-        <span class="ticker-live">▷</span>
+        <span class="ticker-live"><i class="fa-solid fa-play"></i></span>
         <div class="ticker-wrap">
           <div class="ticker-track" id="site-ticker-txt">
-            Sydney Sixers V Melbourne Renegades • India V Sri Lanka • Fast 24x7 Deposit & Withdrawal
+            Sydney Sixers V Melbourne Renegades &nbsp;&bull;&nbsp; India V Sri Lanka &nbsp;&bull;&nbsp; Fast 24x7 Deposit & Withdrawal
           </div>
         </div>
       </div>
       <div class="search-row">
         <input type="text" id="search-input" placeholder="Search Events" oninput="renderMatches()" />
-        <span>🔍</span>
+        <i class="fa-solid fa-magnifying-glass"></i>
       </div>
     </header>
 
     <div class="dw-split">
-      <button class="dw-btn dw-deposit" onclick="openView('deposit')">💰 DEPOSIT</button>
-      <button class="dw-btn dw-withdraw" onclick="openView('withdraw')">🏦 WITHDRAWAL</button>
+      <button class="dw-btn dw-deposit" onclick="openView('deposit')"><i class="fa-solid fa-circle-plus"></i> DEPOSIT</button>
+      <button class="dw-btn dw-withdraw" onclick="openView('withdraw')"><i class="fa-solid fa-building-columns"></i> WITHDRAWAL</button>
     </div>
 
     <nav class="nav-tabs">
-      <div class="nav-tab active" onclick="filterSport('ALL', this)"><span class="tab-ico">🏠</span>HOME</div>
-      <div class="nav-tab" onclick="filterSport('LIVE', this)"><span class="tab-ico">▶️</span>IN-PLAY</div>
-      <div class="nav-tab" onclick="filterSport('CASINO', this)"><span class="nav-new-badge">NEW</span><span class="tab-ico">🃏</span>FANTASY</div>
-      <div class="nav-tab" onclick="filterSport('CRICKET', this)"><span class="tab-ico">🏏</span>CRICKET</div>
-      <div class="nav-tab" onclick="filterSport('FOOTBALL', this)"><span class="tab-ico">⚽</span>FOOTBALL</div>
-      <div class="nav-tab" onclick="toggleDrawer(true)"><span class="tab-ico">☰</span>MENU</div>
+      <div class="nav-tab active" onclick="filterSport('ALL', this)"><i class="fa-solid fa-house"></i>HOME</div>
+      <div class="nav-tab" onclick="filterSport('LIVE', this)"><i class="fa-solid fa-circle-play"></i>IN-PLAY</div>
+      <div class="nav-tab" onclick="filterSport('CASINO', this)"><span class="nav-new-badge">NEW</span><i class="fa-solid fa-dice"></i>FANTASY</div>
+      <div class="nav-tab" onclick="filterSport('CRICKET', this)"><i class="fa-solid fa-baseball-bat-ball"></i>CRICKET</div>
+      <div class="nav-tab" onclick="filterSport('FOOTBALL', this)"><i class="fa-solid fa-futbol"></i>FOOTBALL</div>
+      <div class="nav-tab" onclick="toggleDrawer(true)"><i class="fa-solid fa-bars"></i>MENU</div>
     </nav>
 
     <!-- HOME VIEW -->
@@ -188,7 +120,7 @@
       <div class="launch-grid" id="new-launch-grid"></div>
 
       <div class="sport-header">
-        <div class="sport-header-title" id="matches-heading">🏏 CRICKET & LIVE</div>
+        <div class="sport-header-title" id="matches-heading"><i class="fa-solid fa-trophy"></i> CRICKET & LIVE</div>
         <div class="live-pills">
           <span class="pill-toggle">+ LIVE</span>
           <span class="pill-toggle">+ VIRTUAL</span>
@@ -200,7 +132,7 @@
     <!-- DEPOSIT VIEW -->
     <section id="view-deposit" class="app-view hidden">
       <div class="sub-bar">
-        <button class="sub-back" onclick="openView('home')">Back</button>
+        <button class="sub-back" onclick="openView('home')"><i class="fa-solid fa-arrow-left"></i> Back</button>
         <span id="dep-limit-label">Min: ₹300 | Max: ₹1,00,000</span>
       </div>
       <div class="panel-card">
@@ -223,7 +155,7 @@
           <div class="upi-line">UPI / Account: <strong id="upi-id-txt">reddy.pay@upi</strong></div>
           <div class="upi-line" style="font-size:11px;color:#555;" id="qr-limit-txt">Min: ₹300 | Max: ₹1,00,000</div>
           <img id="qr-img-el" src="" alt="QR Code" class="hidden" style="width:165px;height:165px;object-fit:contain;margin:8px auto;display:block;border-radius:6px;border:1px solid #ddd;" />
-          <svg id="qr-svg-fallback" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <svg id="qr-svg-fallback" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="width:155px;height:155px;margin:8px auto;display:block;">
             <rect width="100" height="100" fill="#fff"/>
             <rect x="6" y="6" width="28" height="28" fill="#000"/>
             <rect x="11" y="11" width="18" height="18" fill="#fff"/>
@@ -251,7 +183,7 @@
             <label>Unique Transaction Reference (UTR) *</label>
             <input type="text" id="dep-utr" class="form-control" placeholder="Enter 12-digit UTR number" required />
           </div>
-          <button type="submit" class="btn btn-green w-100">SUBMIT</button>
+          <button type="submit" class="btn btn-green w-100"><i class="fa-solid fa-paper-plane"></i> SUBMIT</button>
         </form>
 
         <ol class="rules-box">
@@ -273,7 +205,7 @@
     <!-- WITHDRAW VIEW -->
     <section id="view-withdraw" class="app-view hidden">
       <div class="sub-bar">
-        <button class="sub-back" onclick="openView('home')">Back</button>
+        <button class="sub-back" onclick="openView('home')"><i class="fa-solid fa-arrow-left"></i> Back</button>
         <button class="sub-white-btn" onclick="document.getElementById('wd-acc').focus()">ADD ACCOUNT</button>
       </div>
       <div class="panel-card">
@@ -297,7 +229,7 @@
             <label>IFSC Code</label>
             <input type="text" id="wd-ifsc" class="form-control" placeholder="e.g. HDFC0001234" required />
           </div>
-          <button type="submit" class="btn btn-maroon w-100">SUBMIT WITHDRAW</button>
+          <button type="submit" class="btn btn-maroon w-100"><i class="fa-solid fa-check"></i> SUBMIT WITHDRAW</button>
         </form>
 
         <h4 style="margin-top:14px;font-size:13px;">Withdrawal History</h4>
@@ -313,7 +245,7 @@
     <!-- MY BETS VIEW -->
     <section id="view-bets" class="app-view hidden">
       <div class="sub-bar">
-        <button class="sub-back" onclick="openView('home')">Back</button>
+        <button class="sub-back" onclick="openView('home')"><i class="fa-solid fa-arrow-left"></i> Back</button>
         <span>Unsettled & Placed Bets</span>
       </div>
       <div class="panel-card">
@@ -326,14 +258,14 @@
       </div>
     </section>
 
-    <!-- FOOTER ADMIN BUTTON (Side mein neeche) -->
+    <!-- FOOTER ADMIN LINK -->
     <div style="text-align:right; padding: 14px 16px 24px;">
-      <button onclick="openAdminGate()" style="background:transparent;border:none;color:#888;font-size:11px;font-weight:700;cursor:pointer;text-decoration:underline;">
-        Admin
-      </button>
+      <a href="admin.html" style="color:#888;font-size:11px;font-weight:700;text-decoration:underline;">Admin</a>
     </div>
 
-    <button class="fab-games" onclick="openGameModal('MINI GAMES', '🎲', 'Instant Live Lobby')">🎲<br>MINI</button>
+    <button class="fab-games" onclick="openGameModal('MINI GAMES', 'fa-dice', 'Instant Live Lobby')">
+      <i class="fa-solid fa-dice"></i>MINI
+    </button>
   </div>
 
   <!-- RIGHT-SIDE DRAWER -->
@@ -341,19 +273,19 @@
     <div class="drawer" onclick="event.stopPropagation()">
       <div class="drawer-head">
         <span id="drw-hi">Hi, User</span>
-        <span style="cursor:pointer;" onclick="toggleDrawer(false)">✕</span>
+        <i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="toggleDrawer(false)"></i>
       </div>
       <div class="drawer-body">
         <div class="drawer-stat"><span>One Click Bet</span><input type="checkbox" /></div>
         <div class="drawer-stat"><span>Username:</span><strong id="drw-name">User</strong></div>
         <div class="drawer-stat"><span>Wallet Amount</span><strong id="drw-bal">0.00</strong></div>
         <div class="drawer-stat"><span>Net Exposure</span><strong id="drw-exp">0.00</strong></div>
-        <div class="drawer-menu-item" onclick="toggleDrawer(false); openView('home')">🏠 Home</div>
-        <div class="drawer-menu-item highlight-green" onclick="toggleDrawer(false); openView('deposit')">💰 Deposit</div>
-        <div class="drawer-menu-item highlight-maroon" onclick="toggleDrawer(false); openView('withdraw')">🏦 Withdrawal</div>
-        <div class="drawer-menu-item" onclick="toggleDrawer(false); openView('bets')">📄 My Bets</div>
+        <div class="drawer-menu-item" onclick="toggleDrawer(false); openView('home')"><i class="fa-solid fa-house"></i> Home</div>
+        <div class="drawer-menu-item highlight-green" onclick="toggleDrawer(false); openView('deposit')"><i class="fa-solid fa-circle-plus"></i> Deposit</div>
+        <div class="drawer-menu-item highlight-maroon" onclick="toggleDrawer(false); openView('withdraw')"><i class="fa-solid fa-building-columns"></i> Withdrawal</div>
+        <div class="drawer-menu-item" onclick="toggleDrawer(false); openView('bets')"><i class="fa-solid fa-receipt"></i> My Bets</div>
       </div>
-      <button class="drawer-signout" onclick="handleUserLogout()">SIGN OUT</button>
+      <button class="drawer-signout" onclick="handleUserLogout()"><i class="fa-solid fa-power-off"></i> SIGN OUT</button>
     </div>
   </div>
 
@@ -362,10 +294,10 @@
     <div class="modal-box" onclick="event.stopPropagation()">
       <div class="modal-head dark">
         <span>Insufficient Balance</span>
-        <span style="cursor:pointer;" onclick="closeLowBalModal()">✕</span>
+        <i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeLowBalModal()"></i>
       </div>
       <div class="modal-body" style="text-align:center;">
-        <div style="font-size:42px;margin-bottom:8px;">⚠️</div>
+        <div style="font-size:38px;margin-bottom:8px;color:#d97706;"><i class="fa-solid fa-triangle-exclamation"></i></div>
         <h3 style="font-size:16px;margin-bottom:6px;color:#111;">No Balance in Your Account</h3>
         <p style="font-size:12px;color:#555;margin-bottom:16px;">Please deposit funds first (Min ₹300) to play games or place bets.</p>
         <div style="display:flex;gap:8px;">
@@ -381,13 +313,13 @@
     <div class="modal-box" onclick="event.stopPropagation()">
       <div class="modal-head dark">
         <span id="gm-header">LIVE TABLE</span>
-        <span style="cursor:pointer;" onclick="closeGameModal()">✕</span>
+        <i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeGameModal()"></i>
       </div>
       <div class="modal-body">
-        <div class="game-stage">
-          <div class="game-stage-ico" id="gm-ico">🎮</div>
-          <h3 id="gm-title">Game</h3>
-          <p id="gm-sub">Table Ready • Instant Entry</p>
+        <div style="background:#111;color:#fff;border-radius:8px;padding:24px 14px;text-align:center;margin-bottom:12px;">
+          <i id="gm-ico" class="fa-solid fa-gamepad" style="font-size:38px;margin-bottom:8px;color:#f5b041;"></i>
+          <h3 id="gm-title" style="font-size:17px;margin-bottom:4px;">Game</h3>
+          <p id="gm-sub" style="font-size:11px;color:#cbd5e1;">Table Ready • Instant Entry</p>
         </div>
         <div style="display:flex;gap:8px;">
           <button class="btn btn-outline w-100" onclick="closeGameModal()">Close</button>
@@ -402,7 +334,7 @@
     <div class="modal-box" onclick="event.stopPropagation()">
       <div id="bet-head" class="modal-head pink">
         <span id="bet-title">Bet Slip</span>
-        <span style="cursor:pointer;" onclick="closeBetSlip()">✕</span>
+        <i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeBetSlip()"></i>
       </div>
       <div class="modal-body">
         <p id="bet-match" style="font-size:12px;font-weight:700;margin-bottom:8px;"></p>
@@ -423,66 +355,29 @@
     </div>
   </div>
 
-  <!-- ADMIN LOGIN MODAL (Gmail & Password) -->
-  <div id="admin-login-modal" class="modal-center hidden" onclick="closeAdminGate()">
-    <div class="modal-box" onclick="event.stopPropagation()">
-      <div class="modal-head dark">
-        <span>🔐 Admin Login</span>
-        <span style="cursor:pointer;" onclick="closeAdminGate()">✕</span>
-      </div>
-      <div class="modal-body">
-        <form onsubmit="handleAdminLogin(event)">
-          <div class="form-group">
-            <label>Admin Gmail</label>
-            <input type="email" id="adm-email" class="form-control" placeholder="admin@gmail.com" required />
-          </div>
-          <div class="form-group">
-            <label>Password</label>
-            <input type="password" id="adm-pass" class="form-control" placeholder="Enter password" required />
-          </div>
-          <button type="submit" class="btn btn-maroon w-100">OPEN ADMIN PANEL</button>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <!-- ADMIN DASHBOARD MODAL -->
-  <div id="admin-dashboard-modal" class="modal-center hidden" style="align-items:flex-start; overflow-y:auto;">
-    <div class="modal-box" style="max-width:720px; margin:20px auto; max-height:92vh; overflow-y:auto;" onclick="event.stopPropagation()">
-      <div class="modal-head dark">
-        <span>⚙️ Admin Control Panel</span>
-        <span style="cursor:pointer;" onclick="closeAdminDash()">✕</span>
-      </div>
-      <div class="modal-body">
-        <h4 style="margin-bottom:6px;">🌐 Website Name & Ticker</h4>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
-          <input type="text" id="cfg-site-name" class="form-control" placeholder="Site Name (e.g. The REDDY.ac)" />
-          <input type="text" id="cfg-ticker" class="form-control" placeholder="Marquee Ticker Text" />
-        </div>
-        <button class="btn btn-green btn-sm w-100" onclick="saveSiteSettings()" style="margin-bottom:14px;">Save Site Settings</button>
-
-        <h4 style="margin-bottom:6px;">➕ Add QR Code / Bank Account</h4>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
-          <input type="text" id="qr-title" class="form-control" placeholder="Name (e.g. BharatPe 1)" />
-          <input type="text" id="qr-upi" class="form-control" placeholder="UPI ID / Bank A/C" />
-          <input type="number" id="qr-min" class="form-control" placeholder="Min Amount (300)" />
-          <input type="number" id="qr-max" class="form-control" placeholder="Max Amount (100000)" />
-        </div>
-        <input type="url" id="qr-img" class="form-control" placeholder="QR Image URL (https://...)" style="margin-bottom:8px;" />
-        <button class="btn btn-maroon btn-sm w-100" onclick="addPaymentQR()" style="margin-bottom:10px;">+ ADD PAYMENT QR / BANK</button>
-        <div id="admin-qr-list" style="margin-bottom:14px;"></div>
-
-        <h4 style="margin-bottom:6px;">💰 Deposit Requests</h4>
-        <div id="admin-dep-list" style="margin-bottom:14px;"></div>
-
-        <h4 style="margin-bottom:6px;">🏦 Withdrawal Requests</h4>
-        <div id="admin-wd-list"></div>
-      </div>
-    </div>
-  </div>
-
   <div id="toast" class="toast hidden"></div>
 
+  <!-- 1. NORMAL SCRIPT (Hamesha turant chalega, module error se independent) -->
+  <script>
+    function switchAuthMode(mode) {
+      var isLogin = mode === "login";
+      document.getElementById("login-form").classList.toggle("hidden", !isLogin);
+      document.getElementById("signup-form").classList.toggle("hidden", isLogin);
+      document.getElementById("tab-login-btn").classList.toggle("active", isLogin);
+      document.getElementById("tab-signup-btn").classList.toggle("active", !isLogin);
+    }
+
+    var toastTimer;
+    function showToast(msg) {
+      var t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() { t.classList.add("hidden"); }, 3000);
+    }
+  </script>
+
+  <!-- 2. FIREBASE MODULE SCRIPT -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
@@ -490,8 +385,8 @@
       signOut, onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
-      getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc,
-      collection, addDoc, onSnapshot, query, where, orderBy, increment
+      getFirestore, doc, setDoc, updateDoc,
+      collection, addDoc, onSnapshot, query, where, increment
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -508,19 +403,19 @@
     const db = getFirestore(app);
 
     const FEATURED_GAMES = [
-      { title: "COCK FIGHT", emoji: "🐓", cls: "g-1", img: "images/cockfight.jpg", info: "Live Arena Table" },
-      { title: "MARBLE RUN", emoji: "🔮", cls: "g-2", img: "images/marblerun.jpg", info: "Speed Race Table" },
-      { title: "AVIATOR", emoji: "✈️", cls: "g-3", img: "images/aviator.jpg", info: "Crash Multiplier" },
-      { title: "BIKINI GAMES", emoji: "🏖️", cls: "g-4", img: "images/bikini.jpg", info: "Featured Slot" },
-      { title: "LIGHTNING", emoji: "⚡", cls: "g-5", img: "images/lightning.jpg", info: "High Multiplier" },
-      { title: "MINES", emoji: "💣", cls: "g-6", img: "images/mines.jpg", info: "Instant Grid" },
-      { title: "TEEN PATTI", emoji: "🃏", cls: "g-7", img: "images/teenpatti.jpg", info: "20-20 Live Table" },
-      { title: "ROULETTE", emoji: "🎡", cls: "g-8", img: "images/roulette.jpg", info: "Live Wheel" }
+      { title: "COCK FIGHT", icon: "fa-fire", cls: "g-1", img: "images/cockfight.jpg", info: "Live Arena Table" },
+      { title: "MARBLE RUN", icon: "fa-circle-dot", cls: "g-2", img: "images/marblerun.jpg", info: "Speed Race Table" },
+      { title: "AVIATOR", icon: "fa-plane-up", cls: "g-3", img: "images/aviator.jpg", info: "Crash Multiplier" },
+      { title: "BIKINI GAMES", icon: "fa-sun", cls: "g-4", img: "images/bikini.jpg", info: "Featured Slot" },
+      { title: "LIGHTNING", icon: "fa-bolt", cls: "g-5", img: "images/lightning.jpg", info: "High Multiplier" },
+      { title: "MINES", icon: "fa-bomb", cls: "g-6", img: "images/mines.jpg", info: "Instant Grid" },
+      { title: "TEEN PATTI", icon: "fa-diamond", cls: "g-7", img: "images/teenpatti.jpg", info: "20-20 Live Table" },
+      { title: "ROULETTE", icon: "fa-dharmachakra", cls: "g-8", img: "images/roulette.jpg", info: "Live Wheel" }
     ];
     const NEW_LAUNCH_GAMES = [
-      { title: "MARBLE PLINKO", emoji: "🔵", cls: "g-7", img: "images/plinko.jpg", info: "New Release • Live" },
-      { title: "ROLLING DUNES", emoji: "🏜️", cls: "g-2", img: "images/dunes.jpg", info: "New Release • Live" },
-      { title: "SNAKE CLASSIC", emoji: "🐍", cls: "g-1", img: "images/snake.jpg", info: "New Release • Live" }
+      { title: "MARBLE PLINKO", icon: "fa-cubes", cls: "g-7", img: "images/plinko.jpg", info: "New Release • Live" },
+      { title: "ROLLING DUNES", icon: "fa-mountain-sun", cls: "g-2", img: "images/dunes.jpg", info: "New Release • Live" },
+      { title: "SNAKE CLASSIC", icon: "fa-worm", cls: "g-1", img: "images/snake.jpg", info: "New Release • Live" }
     ];
     const EVENTS = [
       { id: 1, sport: "CRICKET", league: "(TWENTY20 BIG BASH)", title: "SYDNEY SIXERS V MELBOURNE RENEGADES", live: true, o1: 4.00, o2: 4.10, o3: 1.32, o4: 1.33 },
@@ -531,23 +426,10 @@
       { id: 6, sport: "CASINO", league: "(LIVE TABLE)", title: "TEEN PATTI 20-20 LIVE", live: true, o1: 1.98, o2: 2.00, o3: 1.98, o4: 2.00 }
     ];
 
-    let state = { uid: null, username: "User", email: "", balance: 0, exp: 0, sport: "ALL", activeBet: null, activeGame: null, selectedQR: { title: "UPI", upi: "reddy.pay@upi", min: 300, max: 100000, img: "" } };
-    let tmr;
-
-    window.showToast = (msg) => {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.remove("hidden");
-      clearTimeout(tmr);
-      tmr = setTimeout(() => t.classList.add("hidden"), 2500);
-    };
-
-    window.switchAuthMode = (mode) => {
-      const isLogin = mode === "login";
-      document.getElementById("login-form").classList.toggle("hidden", !isLogin);
-      document.getElementById("signup-form").classList.toggle("hidden", isLogin);
-      document.getElementById("tab-login-btn").classList.toggle("active", isLogin);
-      document.getElementById("tab-signup-btn").classList.toggle("active", !isLogin);
+    let state = {
+      uid: null, username: "User", email: "", balance: 0, exp: 0, sport: "ALL",
+      activeBet: null, activeGame: null,
+      selectedQR: { title: "UPI", upi: "reddy.pay@upi", min: 300, max: 100000, img: "" }
     };
 
     window.handleUserSignup = async (e) => {
@@ -560,9 +442,9 @@
         await setDoc(doc(db, "users", cred.user.uid), {
           username, email, balance: 0, exp: 0, createdAt: Date.now()
         });
-        showToast("Account created! Welcome " + username);
+        window.showToast("Account created! Welcome " + username);
       } catch (err) {
-        showToast(err.message);
+        window.showToast(err.code || err.message);
       }
     };
 
@@ -573,16 +455,16 @@
       try {
         await signInWithEmailAndPassword(auth, email, pass);
       } catch (err) {
-        showToast("Invalid Email or Password");
+        window.showToast(err.code || err.message);
       }
     };
 
     window.handleUserLogout = async () => {
-      toggleDrawer(false);
+      window.toggleDrawer(false);
       await signOut(auth);
     };
 
-    onAuthStateChanged(auth, async (user) => {
+    onAuthStateChanged(auth, (user) => {
       if (!user) {
         state.uid = null;
         document.getElementById("main-app").classList.add("hidden");
@@ -594,10 +476,9 @@
       document.getElementById("login-screen").classList.add("hidden");
       document.getElementById("main-app").classList.remove("hidden");
 
-      renderGameCards();
-      renderMatches();
+      window.renderGameCards();
+      window.renderMatches();
 
-      // Listen to user's own wallet & profile
       onSnapshot(doc(db, "users", user.uid), (snap) => {
         if (!snap.exists()) return;
         const d = snap.data();
@@ -614,16 +495,14 @@
         document.getElementById("drw-exp").textContent = state.exp.toFixed(2);
       });
 
-      // Listen to user's deposits
       onSnapshot(query(collection(db, "deposits"), where("uid", "==", user.uid)), (snap) => {
         const rows = snap.docs.map(x => x.data()).sort((a, b) => b.createdAt - a.createdAt);
         document.getElementById("dep-history").innerHTML = rows.length ? rows.map(x => {
           const cls = x.status === "Approved" ? "st-approved" : x.status === "Rejected" ? "st-rejected" : "st-pending";
-          return `<tr><td><strong>${x.txnId}</strong><br><small>${x.dt}</small></td><td><strong>₹${x.amt}</strong></td><td>${x.utr}<br><small>📎 ${x.proof}</small></td><td><span class="status-badge ${cls}">${x.status}</span></td></tr>`;
+          return `<tr><td><strong>${x.txnId}</strong><br><small>${x.dt}</small></td><td><strong>₹${x.amt}</strong></td><td>${x.utr}<br><small>${x.proof}</small></td><td><span class="status-badge ${cls}">${x.status}</span></td></tr>`;
         }).join("") : `<tr><td colspan="4" style="text-align:center;color:#777;">No deposits yet</td></tr>`;
       });
 
-      // Listen to user's withdrawals
       onSnapshot(query(collection(db, "withdrawals"), where("uid", "==", user.uid)), (snap) => {
         const rows = snap.docs.map(x => x.data()).sort((a, b) => b.createdAt - a.createdAt);
         document.getElementById("wd-history").innerHTML = rows.length ? rows.map(x => {
@@ -632,7 +511,6 @@
         }).join("") : `<tr><td colspan="4" style="text-align:center;color:#777;">No withdrawals yet</td></tr>`;
       });
 
-      // Listen to user's bets
       onSnapshot(query(collection(db, "bets"), where("uid", "==", user.uid)), (snap) => {
         const rows = snap.docs.map(x => x.data()).sort((a, b) => b.createdAt - a.createdAt);
         document.getElementById("bets-history").innerHTML = rows.length ? rows.map(x =>
@@ -641,7 +519,6 @@
       });
     });
 
-    // Global Site Settings listener
     onSnapshot(doc(db, "settings", "site"), (snap) => {
       if (!snap.exists()) return;
       const d = snap.data();
@@ -653,7 +530,6 @@
       if (d.ticker) document.getElementById("site-ticker-txt").textContent = d.ticker;
     });
 
-    // Global Payment QRs listener
     onSnapshot(collection(db, "payment_methods"), (snap) => {
       const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       const tabsEl = document.getElementById("user-qr-tabs");
@@ -662,7 +538,7 @@
         return;
       }
       tabsEl.innerHTML = list.map((q, i) => `<div class="pay-tab ${i === 0 ? "active" : ""}" onclick='pickQR(${JSON.stringify(q)}, this)'>${q.title}</div>`).join("");
-      pickQR(list[0], tabsEl.firstChild);
+      window.pickQR(list[0], tabsEl.firstChild);
     });
 
     window.pickQR = (q, el) => {
@@ -684,16 +560,16 @@
 
     window.renderGameCards = () => {
       document.getElementById("featured-games-grid").innerHTML = FEATURED_GAMES.map(g => `
-        <div class="game-tile ${g.cls}" onclick="openGameModal('${g.title}','${g.emoji}','${g.info}')">
+        <div class="game-tile ${g.cls}" onclick="openGameModal('${g.title}','${g.icon}','${g.info}')">
           <img src="${g.img}" alt="${g.title}" onerror="this.style.display='none'" />
-          <span class="game-tile-emoji">${g.emoji}</span>
+          <i class="fa-solid ${g.icon} game-tile-icon"></i>
           <span class="game-tile-label">${g.title}</span>
         </div>`).join("");
       document.getElementById("new-launch-grid").innerHTML = NEW_LAUNCH_GAMES.map(g => `
-        <div class="launch-card ${g.cls}" onclick="openGameModal('${g.title}','${g.emoji}','${g.info}')">
+        <div class="launch-card ${g.cls}" onclick="openGameModal('${g.title}','${g.icon}','${g.info}')">
           <span class="live-tag-mini">NEW</span>
           <img src="${g.img}" alt="${g.title}" onerror="this.style.display='none'" />
-          <span class="game-tile-emoji">${g.emoji}</span>
+          <i class="fa-solid ${g.icon} game-tile-icon"></i>
           <span class="game-tile-label">${g.title}</span>
         </div>`).join("");
     };
@@ -732,28 +608,32 @@
       state.sport = sp;
       document.querySelectorAll(".nav-tab").forEach(t => t.classList.remove("active"));
       if (el) el.classList.add("active");
-      document.getElementById("matches-heading").textContent = sp === "ALL" ? "🏏 CRICKET & LIVE" : sp;
-      openView("home");
-      renderMatches();
+      document.getElementById("matches-heading").innerHTML = `<i class="fa-solid fa-trophy"></i> ${sp === "ALL" ? "CRICKET & LIVE" : sp}`;
+      window.openView("home");
+      window.renderMatches();
     };
     window.toggleDrawer = (open) => document.getElementById("profile-drawer").classList.toggle("hidden", !open);
     window.openLowBalModal = () => document.getElementById("low-bal-modal").classList.remove("hidden");
     window.closeLowBalModal = () => document.getElementById("low-bal-modal").classList.add("hidden");
 
-    window.openGameModal = (title, emoji, info) => {
-      if (state.balance <= 0) return openLowBalModal();
+    window.openGameModal = (title, icon, info) => {
+      if (state.balance <= 0) return window.openLowBalModal();
       state.activeGame = title;
       document.getElementById("gm-header").textContent = title;
-      document.getElementById("gm-ico").textContent = emoji;
+      document.getElementById("gm-ico").className = "fa-solid " + icon;
       document.getElementById("gm-title").textContent = title;
       document.getElementById("gm-sub").textContent = info + " • Balance: ₹" + state.balance.toFixed(2);
       document.getElementById("game-modal").classList.remove("hidden");
     };
     window.closeGameModal = () => document.getElementById("game-modal").classList.add("hidden");
-    window.launchGameNow = () => { closeGameModal(); if (state.balance <= 0) return openLowBalModal(); showToast("Opening " + state.activeGame + "..."); };
+    window.launchGameNow = () => {
+      window.closeGameModal();
+      if (state.balance <= 0) return window.openLowBalModal();
+      window.showToast("Opening " + state.activeGame + "...");
+    };
 
     window.openBet = (id, type, odds) => {
-      if (state.balance <= 0) return openLowBalModal();
+      if (state.balance <= 0) return window.openLowBalModal();
       const ev = EVENTS.find(x => x.id === id);
       state.activeBet = { ev, type, odds };
       document.getElementById("bet-head").className = "modal-head " + (type === "BACK" ? "pink" : "blue");
@@ -761,7 +641,7 @@
       document.getElementById("bet-match").textContent = ev.title;
       document.getElementById("bet-odds").value = odds.toFixed(2);
       document.getElementById("bet-stake").value = 100;
-      updateReturn();
+      window.updateReturn();
       document.getElementById("bet-modal").classList.remove("hidden");
     };
     window.closeBetSlip = () => document.getElementById("bet-modal").classList.add("hidden");
@@ -772,16 +652,16 @@
     };
     window.confirmBet = async () => {
       const st = Number(document.getElementById("bet-stake").value);
-      if (!st || st <= 0) return showToast("Enter valid stake");
-      if (st > state.balance) return openLowBalModal();
+      if (!st || st <= 0) return window.showToast("Enter valid stake");
+      if (st > state.balance) return window.openLowBalModal();
       await updateDoc(doc(db, "users", state.uid), { balance: increment(-st), exp: increment(st) });
       await addDoc(collection(db, "bets"), {
         uid: state.uid, username: state.username, match: state.activeBet.ev.title,
         type: state.activeBet.type, odds: state.activeBet.odds.toFixed(2), stake: st,
         ret: Math.round(st * state.activeBet.odds), createdAt: Date.now()
       });
-      closeBetSlip();
-      showToast("Bet placed: ₹" + st);
+      window.closeBetSlip();
+      window.showToast("Bet placed: ₹" + st);
     };
 
     window.addDep = (v) => {
@@ -797,7 +677,7 @@
       const proof = proofEl.files?.[0]?.name || "Uploaded";
       const minD = Number(state.selectedQR.min) || 300;
       const maxD = Number(state.selectedQR.max) || 100000;
-      if (amt < minD || amt > maxD) return showToast(`Amount must be between ₹${minD} and ₹${maxD}`);
+      if (amt < minD || amt > maxD) return window.showToast(`Amount must be between ₹${minD} and ₹${maxD}`);
 
       const now = new Date();
       await addDoc(collection(db, "deposits"), {
@@ -817,8 +697,8 @@
       const amt = Number(document.getElementById("wd-amt").value);
       const acc = document.getElementById("wd-acc").value.trim();
       const ifsc = document.getElementById("wd-ifsc").value.trim().toUpperCase();
-      if (amt < 300) return showToast("Minimum withdrawal is ₹300");
-      if (amt > state.balance) return openLowBalModal();
+      if (amt < 300) return window.showToast("Minimum withdrawal is ₹300");
+      if (amt > state.balance) return window.openLowBalModal();
 
       const now = new Date();
       await addDoc(collection(db, "withdrawals"), {
@@ -827,28 +707,8 @@
         amt, acc: "XXXX" + acc.slice(-4) + " (" + ifsc + ")", status: "Pending", createdAt: Date.now()
       });
       e.target.reset();
-      showToast("Withdrawal submitted! Status: Pending");
+      window.showToast("Withdrawal submitted! Status: Pending");
     };
-
-    // ADMIN PANEL FUNCTIONS
-    window.openAdminGate = () => document.getElementById("admin-login-modal").classList.remove("hidden");
-    window.closeAdminGate = () => document.getElementById("admin-login-modal").classList.add("hidden");
-    window.closeAdminDash = () => document.getElementById("admin-dashboard-modal").classList.add("hidden");
-
-    window.handleAdminLogin = async (e) => {
-      e.preventDefault();
-      const email = document.getElementById("adm-email").value.trim();
-      const pass = document.getElementById("adm-pass").value;
-      try {
-        await signInWithEmailAndPassword(auth, email, pass);
-        closeAdminGate();
-        document.getElementById("admin-dashboard-modal").classList.remove("hidden");
-        loadAdminStreams();
-      } catch {
-        showToast("Invalid Admin Gmail or Password");
-      }
-    };
-
-    window.saveSiteSettings = async () => {
-      const siteName = document.getElementById("cfg-site-name").value.trim();
-      const ticker = document.getElementById("cfg-ticker").value.trim();
+  </script>
+</body>
+</html>
