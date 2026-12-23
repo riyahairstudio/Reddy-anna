@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The REDDY .ac — Live Exchange & Games</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Login Screen (No OTP) -->
+  <div id="login-screen">
+    <div class="login-card">
+      <div class="brand-logo">The REDDY .ac</div>
+      <div class="brand-sub">Login with Username & Mobile Number (No OTP)</div>
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="login-username" class="form-control" placeholder="Enter username" required />
+        </div>
+        <div class="form-group">
+          <label>Mobile Number (10 Digits)</label>
+          <input type="tel" id="login-mobile" class="form-control" maxlength="10" placeholder="Enter 10-digit number" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-password" class="form-control" placeholder="Enter password" required />
+        </div>
+        <button type="submit" class="btn btn-accent w-100">Login Now</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="main-app" class="hidden">
+    <header class="app-header">
+      <div class="header-top">
+        <div class="header-brand" id="header-brand">The REDDY .ac</div>
+        <div class="header-actions">
+          <div class="wallet-badge" id="wallet-balance">₹10,000</div>
+          <button class="btn btn-outline btn-sm" onclick="openDrawer()">Profile</button>
+        </div>
+      </div>
+      <div class="ticker-bar">
+        <div class="ticker-text" id="ticker-text"></div>
+      </div>
+    </header>
+
+    <nav class="nav-tabs">
+      <div class="nav-tab active" onclick="switchTab('live', this)">🏏 Live Scores</div>
+      <div class="nav-tab" onclick="switchTab('games', this)">🎮 Real Games</div>
+      <div class="nav-tab" onclick="switchTab('deposit', this)">💰 Deposit</div>
+      <div class="nav-tab" onclick="switchTab('withdraw', this)">🏦 Withdraw</div>
+    </nav>
+
+    <div class="container">
+      <!-- Tab 1: Live Scores & Odds -->
+      <section id="tab-live" class="tab-section">
+        <div class="card">
+          <div class="card-title">
+            <span>🔥 Live Matches & Real-Time Scores</span>
+            <span class="badge badge-approved">LIVE</span>
+          </div>
+          <div id="matches-list"></div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Real Interactive Games -->
+      <section id="tab-games" class="tab-section hidden">
+        <div class="games-grid">
+          <!-- Aviator Crash -->
+          <div class="game-box">
+            <h3>✈️ Aviator Crash</h3>
+            <div class="aviator-screen">
+              <div id="aviator-mult" class="multiplier-display">1.00x</div>
+              <small id="aviator-status" style="color:var(--text-muted);">Place bet & cashout before crash</small>
+            </div>
+            <div class="form-group">
+              <input type="number" id="aviator-stake" class="form-control" value="100" min="10" placeholder="Bet Amount (₹)" />
+            </div>
+            <button id="aviator-start-btn" class="btn btn-success w-100" onclick="startAviator()">Place Bet & Fly</button>
+            <button id="aviator-cashout-btn" class="btn btn-accent w-100 hidden" onclick="cashoutAviator()">Cash Out Now!</button>
+          </div>
+
+          <!-- Dice Hi-Lo -->
+          <div class="game-box">
+            <h3>🎲 Dice Hi-Lo (1.95x)</h3>
+            <div id="dice-num" class="dice-display">50</div>
+            <small id="dice-result" style="color:var(--text-muted);">Pick High (>50) or Low (≤50)</small>
+            <div class="form-group" style="margin-top:10px;">
+              <input type="number" id="dice-stake" class="form-control" value="100" min="10" />
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-primary w-100" onclick="playDice('low')">Low (≤50)</button>
+              <button class="btn btn-danger w-100" onclick="playDice('high')">High (>50)</button>
+            </div>
+          </div>
+
+          <!-- Color Prediction -->
+          <div class="game-box">
+            <h3>🎨 Color Prediction</h3>
+            <p id="color-result" style="margin:18px 0;font-size:16px;">Pick a color to play</p>
+            <div class="form-group">
+              <input type="number" id="color-stake" class="form-control" value="100" min="10" />
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-success w-100" onclick="playColor('GREEN')">Green</button>
+              <button class="btn btn-danger w-100" onclick="playColor('RED')">Red</button>
+              <button class="btn w-100" style="background:#9b59b6;color:#fff;" onclick="playColor('VIOLET')">Violet</button>
+            </div>
+          </div>
+
+          <!-- Mines -->
+          <div class="game-box">
+            <h3>💣 Mines (5 Bombs)</h3>
+            <small id="mines-status" style="color:var(--text-muted);">Start game to uncover gems</small>
+            <div id="mines-grid" class="mines-grid"></div>
+            <div class="form-group">
+              <input type="number" id="mines-stake" class="form-control" value="100" min="10" />
+            </div>
+            <button class="btn btn-primary w-100" onclick="startMines()" style="margin-bottom:6px;">Start Mines</button>
+            <button id="mines-cashout-btn" class="btn btn-accent w-100 hidden" onclick="cashoutMines()">Cash Out Gems</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 3: Deposit (Dynamic QR + Banks + UTR + Screenshot Upload) -->
+      <section id="tab-deposit" class="tab-section hidden">
+        <div class="card">
+          <div class="card-title">💰 Deposit Funds (Scan QR or Transfer to Bank)</div>
+          <div style="text-align:center;">
+            <div id="qr-container" class="qr-box"></div>
+            <p style="font-size:12px;color:var(--text-muted);">QR Code & Bank Accounts are customizable via Admin Panel config.</p>
+          </div>
+          <h4 style="margin:12px 0 8px;font-size:13px;">Available Bank Accounts:</h4>
+          <div id="deposit-banks-list"></div>
+
+          <form id="deposit-form" onsubmit="submitDeposit(event)" style="margin-top:14px;">
+            <div class="form-group">
+              <label>Deposit Amount (₹)</label>
+              <input type="number" id="dep-amount" class="form-control" min="100" placeholder="Min ₹100" required />
+            </div>
+            <div class="form-group">
+              <label>UTR / Reference Number</label>
+              <input type="text" id="dep-utr" class="form-control" placeholder="Enter 12-digit UTR number" required />
+            </div>
+            <div class="form-group">
+              <label>Upload Payment Screenshot</label>
+              <input type="file" accept="image/*" class="form-control" onchange="previewScreenshot(event)" required />
+              <img id="screenshot-preview" class="preview-img hidden" alt="Screenshot Preview" />
+            </div>
+            <button type="submit" class="btn btn-success w-100">Submit Deposit Request</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Deposit History</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Date</th><th>Amount</th><th>UTR</th><th>Screenshot</th><th>Status</th></tr>
+              </thead>
+              <tbody id="deposit-history-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 4: Withdraw (Create Password -> Add Bank Account -> Withdraw) -->
+      <section id="tab-withdraw" class="tab-section hidden">
+        <!-- Step 1: First-time Create Password -->
+        <div id="wd-create-pass-box" class="card hidden">
+          <div class="card-title">🔐 Create Withdrawal Password</div>
+          <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">
+            First time withdrawing? Set a secure password to confirm your identity for all withdrawals.
+          </p>
+          <div class="form-group">
+            <label>New Withdrawal Password</label>
+            <input type="password" id="wd-new-pass" class="form-control" placeholder="Min 4 characters" />
+          </div>
+          <div class="form-group">
+            <label>Confirm Password</label>
+            <input type="password" id="wd-confirm-pass" class="form-control" placeholder="Re-enter password" />
+          </div>
+          <button class="btn btn-accent w-100" onclick="createWithdrawPassword()">Create Password & Continue</button>
+        </div>
+
+        <!-- Step 2: Verify Password -->
+        <div id="wd-verify-pass-box" class="card hidden">
+          <div class="card-title">🔐 Enter Withdrawal Password</div>
+          <div class="form-group">
+            <label>Withdrawal Password</label>
+            <input type="password" id="wd-enter-pass" class="form-control" placeholder="Enter your withdrawal password" />
+          </div>
+          <button class="btn btn-primary w-100" onclick="verifyWithdrawPassword()">Unlock Withdrawal</button>
+        </div>
+
+        <!-- Step 3: Add Bank Account & Withdraw -->
+        <div id="wd-main-box" class="hidden">
+          <div class="card">
+            <div class="card-title">➕ Add Bank Account</div>
+            <form id="add-bank-form" onsubmit="addUserBank(event)">
+              <div class="form-group">
+                <label>Select Bank</label>
+                <select id="user-bank-name" class="form-control"></select>
+              </div>
+              <div class="form-group">
+                <label>Account Holder Name</label>
+                <input type="text" id="user-bank-holder" class="form-control" placeholder="Full Name" required />
+              </div>
+              <div class="form-group">
+                <label>Account Number</label>
+                <input type="text" id="user-bank-acc" class="form-control" placeholder="Bank Account Number" required />
+              </div>
+              <div class="form-group">
+                <label>IFSC Code</label>
+                <input type="text" id="user-bank-ifsc" class="form-control" placeholder="e.g. SBIN0001234" required />
+              </div>
+              <button type="submit" class="btn btn-primary w-100">Save Bank Account</button>
+            </form>
+            <div id="user-saved-banks" style="margin-top:12px;"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">🏦 Request Withdrawal</div>
+            <form onsubmit="submitWithdraw(event)">
+              <div class="form-group">
+                <label>Select Saved Bank Account</label>
+                <select id="wd-select-bank" class="form-control"></select>
+              </div>
+              <div class="form-group">
+                <label>Amount (₹)</label>
+                <input type="number" id="wd-amount" class="form-control" min="100" placeholder="Min ₹100" required />
+              </div>
+              <button type="submit" class="btn btn-success w-100">Submit Withdrawal Request</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Withdrawal History</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Date</th><th>Amount</th><th>Bank</th><th>Status</th></tr>
+                </thead>
+                <tbody id="withdraw-history-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Profile Drawer -->
+  <div id="profile-drawer" class="drawer-overlay hidden" onclick="closeDrawer()">
+    <div class="drawer-panel" onclick="event.stopPropagation()">
+      <h3 style="color:var(--accent);">User Profile</h3>
+      <p><strong>Username:</strong> <span id="drawer-username"></span></p>
+      <p><strong>Mobile:</strong> <span id="drawer-mobile"></span></p>
+      <hr style="border-color:var(--border);" />
+      <button class="btn btn-outline w-100" onclick="closeDrawer(); switchTab('deposit')">Deposit Funds</button>
+      <button class="btn btn-outline w-100" onclick="closeDrawer(); switchTab('withdraw')">Withdraw Funds</button>
+      <button class="btn btn-danger w-100" onclick="signOut()" style="margin-top:auto;">Sign Out</button>
+    </div>
+  </div>
+
+  <!-- Bet Slip Modal -->
+  <div id="bet-modal" class="modal-overlay hidden" onclick="closeBetSlip()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <h4 id="bet-title" style="margin-bottom:10px;">Place Bet</h4>
+      <div class="form-group">
+        <label>Stake Amount (₹)</label>
+        <input type="number" id="bet-stake" class="form-control" value="500" min="10" />
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-outline w-100" onclick="closeBetSlip()">Cancel</button>
+        <button class="btn btn-success w-100" onclick="placeBet()">Confirm Bet</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="config.js"></script>
+  <script src="games.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
